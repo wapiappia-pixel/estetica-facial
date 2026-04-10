@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURA Clinic — Medicina Estética · Santiago</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Gilda+Display&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ivory: #faf8f5;
+  --warm-white: #f5f1eb;
+  --blush: #f0e0d6;
+  --blush-mid: #e8c8b8;
+  --rose: #c8856a;
+  --rose-dark: #a86550;
+  --rose-pale: #f7ece6;
+  --champagne: #d4b896;
+  --champ-light: #e8d4bc;
+  --ink: #1a1714;
+  --brown-deep: #3d2e22;
+  --muted: #8a7a6e;
+  --border: #e8e0d6;
+  --border2: #ddd4c8;
+  --white: #ffffff;
+  --sage: #7a9e8e;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+::-webkit-scrollbar { width:2px; }
+::-webkit-scrollbar-track { background:var(--ivory); }
+::-webkit-scrollbar-thumb { background:var(--champagne); }
+
+/* CURSOR */
+.cur-dot { position:fixed; z-index:9999; pointer-events:none; width:5px; height:5px; background:var(--rose); border-radius:50%; transform:translate(-50%,-50%); transition:transform 0.1s; }
+.cur-ring { position:fixed; z-index:9998; pointer-events:none; width:36px; height:36px; border:1px solid rgba(200,133,106,0.4); border-radius:50%; transform:translate(-50%,-50%); transition:all 0.18s ease; }
+.cur-ring.big { width:60px; height:60px; border-color:rgba(200,133,106,0.6); }
+
+/* TOP BAR */
+.top-bar {
+  background: var(--ink);
+  text-align:center; padding:0.55rem;
+  font-size:0.68rem; letter-spacing:0.3em;
+  text-transform:uppercase; color:rgba(255,255,255,0.55);
+  font-weight:400;
+}
+.top-bar span { color:var(--champagne); }
+
+/* NAV */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:300;
+  transition: all 0.5s;
+}
+nav.scrolled {
+  background:rgba(250,248,245,0.96);
+  backdrop-filter:blur(20px);
+  box-shadow:0 1px 0 var(--border);
+}
+.nav-inner {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 5vw; height:76px;
+}
+.logo { text-decoration:none; text-align:center; }
+.logo-main {
+  font-family:'Gilda Display',serif;
+  font-size:1.6rem; letter-spacing:0.35em;
+  text-transform:uppercase; color:var(--ink); display:block; line-height:1;
+}
+.logo-sub {
+  font-size:0.55rem; letter-spacing:0.45em;
+  text-transform:uppercase; color:var(--muted);
+  display:block; margin-top:0.2rem; font-weight:400;
+}
+.nav-left, .nav-right { display:flex; gap:2.5rem; list-style:none; }
+.nav-left a, .nav-right a {
+  font-size:0.68rem; letter-spacing:0.22em;
+  text-transform:uppercase; color:var(--muted);
+  text-decoration:none; transition:color 0.3s; font-weight:400;
+}
+.nav-left a:hover, .nav-right a:hover { color:var(--rose); }
+.nav-cta {
+  background:var(--rose); color:white;
+  padding:0.6rem 1.6rem;
+  font-size:0.65rem; letter-spacing:0.22em;
+  text-transform:uppercase; font-weight:500;
+  text-decoration:none; transition:all 0.3s;
+  border:1px solid var(--rose);
+}
+.nav-cta:hover { background:var(--rose-dark); border-color:var(--rose-dark); }
+.hamburger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; }
+.hamburger span { display:block; width:22px; height:1px; background:var(--ink); }
+
+/* HERO */
+.hero {
+  height:100vh; min-height:700px;
+  display:grid; grid-template-columns:5fr 7fr;
+  padding-top:76px; position:relative; overflow:hidden;
+}
+.hero-left {
+  background:var(--warm-white);
+  display:flex; flex-direction:column; justify-content:center;
+  padding:6vh 4vw 6vh 6vw; position:relative;
+}
+.hero-left::after {
+  content:'';
+  position:absolute; bottom:0; left:0; right:0;
+  height:1px; background:var(--border);
+}
+.hero-tag {
+  display:inline-flex; align-items:center; gap:0.5rem;
+  font-size:0.62rem; letter-spacing:0.38em;
+  text-transform:uppercase; color:var(--rose); font-weight:500;
+  margin-bottom:2rem;
+  opacity:0; animation:fadeUp 0.8s 0.2s forwards;
+}
+.hero-tag::before { content:''; display:block; width:16px; height:1px; background:var(--rose); }
+.hero h1 {
+  font-family:'Gilda Display',serif;
+  font-size:clamp(2.8rem,4.5vw,4.5rem);
+  line-height:1.1; color:var(--ink); margin-bottom:1.8rem;
+  opacity:0; animation:fadeUp 0.9s 0.35s forwards;
+  font-weight:400;
+}
+.hero h1 em { font-style:italic; color:var(--rose); }
+.hero-desc {
+  font-size:0.9rem; color:var(--muted); line-height:1.9;
+  max-width:360px; margin-bottom:2.5rem;
+  opacity:0; animation:fadeUp 0.8s 0.5s forwards;
+}
+.hero-btns {
+  display:flex; gap:1rem; flex-wrap:wrap;
+  opacity:0; animation:fadeUp 0.8s 0.65s forwards;
+}
+.btn-rose {
+  display:inline-block; background:var(--rose); color:white;
+  padding:0.9rem 2.2rem;
+  font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase; font-weight:500;
+  text-decoration:none; transition:all 0.3s; border:1px solid var(--rose);
+  font-family:'Jost',sans-serif; cursor:pointer;
+}
+.btn-rose:hover { background:var(--rose-dark); border-color:var(--rose-dark); transform:translateY(-1px); }
+.btn-ghost-rose {
+  display:inline-block; background:none;
+  border:1px solid var(--border2); color:var(--muted);
+  padding:0.9rem 2.2rem;
+  font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase; font-weight:400;
+  text-decoration:none; transition:all 0.3s;
+  font-family:'Jost',sans-serif; cursor:pointer;
+}
+.btn-ghost-rose:hover { border-color:var(--rose); color:var(--rose); }
+.hero-trust {
+  display:flex; gap:2rem; margin-top:3rem; padding-top:2rem;
+  border-top:1px solid var(--border);
+  opacity:0; animation:fadeUp 0.8s 0.8s forwards;
+}
+.ht-num {
+  font-family:'Gilda Display',serif; font-size:1.6rem; color:var(--ink); line-height:1;
+}
+.ht-label { font-size:0.62rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-top:0.2rem; }
+.hero-right { position:relative; overflow:hidden; }
+.hero-img { width:100%; height:100%; object-fit:cover; object-position:center top; display:block; animation:heroFade 1.4s 0.1s both; }
+.hero-right-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to left, transparent 60%, rgba(245,241,235,0.2) 100%);
+}
+.hero-pill {
+  position:absolute; bottom:2.5rem; right:2.5rem;
+  background:white; padding:1.2rem 1.8rem;
+  display:flex; gap:1rem; align-items:center;
+  box-shadow:0 8px 40px rgba(26,23,20,0.12);
+  animation:fadeUp 0.8s 1s both;
+}
+.hero-pill-icon { font-size:1.6rem; }
+.hero-pill-title { font-weight:500; font-size:0.85rem; color:var(--ink); margin-bottom:0.15rem; }
+.hero-pill-sub { font-size:0.7rem; color:var(--muted); }
+.hero-award {
+  position:absolute; top:2rem; right:2.5rem;
+  background:var(--rose-pale); border:1px solid var(--blush-mid);
+  padding:0.7rem 1.2rem; text-align:center;
+  animation:fadeUp 0.8s 0.9s both;
+}
+.award-num { font-family:'Gilda Display',serif; font-size:1.4rem; color:var(--rose); line-height:1; }
+.award-label { font-size:0.55rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted); margin-top:0.15rem; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);} }
+@keyframes heroFade { from{opacity:0;transform:scale(1.05);} to{opacity:1;transform:scale(1);} }
+
+/* MARQUEE */
+.marquee-wrap {
+  background:var(--blush); overflow:hidden; padding:0.8rem 0;
+  border-top:1px solid var(--blush-mid); border-bottom:1px solid var(--blush-mid);
+}
+.marquee-track { display:inline-flex; animation:marquee 28s linear infinite; }
+.marquee-item {
+  display:inline-flex; align-items:center; gap:2rem; padding:0 2.5rem;
+  font-size:0.65rem; letter-spacing:0.38em; text-transform:uppercase;
+  color:var(--rose-dark); font-weight:400;
+}
+.marquee-item::after { content:'✦'; font-size:0.45rem; opacity:0.5; }
+@keyframes marquee { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+/* SECTIONS */
+.section { padding:100px 5vw; }
+.sec-eyebrow {
+  font-size:0.6rem; letter-spacing:0.42em; text-transform:uppercase;
+  color:var(--rose); font-weight:500; margin-bottom:0.8rem;
+  display:flex; align-items:center; gap:0.7rem;
+}
+.sec-eyebrow::before { content:''; display:block; width:18px; height:1px; background:var(--rose); }
+.sec-title {
+  font-family:'Gilda Display',serif; font-weight:400;
+  font-size:clamp(2rem,3.5vw,3.2rem); line-height:1.1; color:var(--ink);
+}
+.sec-title em { font-style:italic; color:var(--rose); }
+
+/* TRATAMIENTOS */
+#tratamientos { background:var(--white); }
+.treat-tabs { display:flex; gap:0; border-bottom:1px solid var(--border); margin-top:3rem; overflow-x:auto; }
+.treat-tab {
+  font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase;
+  padding:0.9rem 1.8rem; cursor:pointer; border:none; background:none;
+  color:var(--muted); transition:all 0.3s; border-bottom:1.5px solid transparent;
+  margin-bottom:-1px; font-family:'Jost',sans-serif; white-space:nowrap;
+}
+.treat-tab.active, .treat-tab:hover { color:var(--rose); border-bottom-color:var(--rose); }
+.treat-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:1px; background:var(--border); margin-top:0;
+}
+.treat-card {
+  background:white; overflow:hidden; transition:all 0.4s; cursor:default; position:relative;
+}
+.treat-card:hover { background:var(--ivory); }
+.treat-card:hover .treat-img { transform:scale(1.05); filter:grayscale(0%); }
+.treat-img-wrap { height:200px; overflow:hidden; }
+.treat-img { width:100%; height:100%; object-fit:cover; display:block; filter:grayscale(15%); transition:all 0.6s ease; }
+.treat-body { padding:1.8rem; }
+.treat-num { font-family:'Gilda Display',serif; font-style:italic; font-size:2.5rem; color:var(--border); line-height:1; margin-bottom:0.8rem; transition:color 0.4s; }
+.treat-card:hover .treat-num { color:rgba(200,133,106,0.12); }
+.treat-name { font-family:'Gilda Display',serif; font-weight:400; font-size:1.2rem; margin-bottom:0.6rem; color:var(--ink); }
+.treat-desc { font-size:0.8rem; color:var(--muted); line-height:1.8; margin-bottom:1.2rem; }
+.treat-tags { display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:1.2rem; }
+.treat-tag { font-size:0.58rem; letter-spacing:0.12em; text-transform:uppercase; border:1px solid var(--border2); color:var(--muted); padding:0.22rem 0.65rem; }
+.treat-footer { display:flex; justify-content:space-between; align-items:center; padding-top:1.2rem; border-top:1px solid var(--border); }
+.treat-price { font-family:'Gilda Display',serif; font-style:italic; font-size:1.2rem; color:var(--rose); }
+.treat-price-from { font-size:0.58rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); display:block; }
+.treat-link { font-size:0.62rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--rose); text-decoration:none; display:flex; align-items:center; gap:0.3rem; transition:gap 0.3s; }
+.treat-link:hover { gap:0.7rem; }
+
+/* BEFORE/AFTER */
+#resultados { background:var(--warm-white); padding:100px 5vw; }
+.ba-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3.5rem; }
+.ba-card { background:white; border:1px solid var(--border); overflow:hidden; }
+.ba-imgs { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); position:relative; }
+.ba-imgs::after {
+  content:'ANTES · DESPUÉS';
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  background:white; font-size:0.5rem; letter-spacing:0.2em;
+  color:var(--muted); padding:0.3rem 0.6rem; white-space:nowrap; z-index:2;
+}
+.ba-img { width:100%; aspect-ratio:1; object-fit:cover; object-position:center top; display:block; }
+.ba-img.before { filter:grayscale(30%) brightness(0.95); }
+.ba-body { padding:1.2rem 1.5rem; }
+.ba-treat { font-size:0.6rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--rose); margin-bottom:0.4rem; font-weight:500; }
+.ba-sessions { font-family:'Gilda Display',serif; font-size:1rem; color:var(--ink); margin-bottom:0.2rem; }
+.ba-note { font-size:0.72rem; color:var(--muted); }
+
+/* DOCTORS */
+#medicos { background:var(--white); padding:100px 5vw; }
+.doctors-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3.5rem; }
+.doctor-card { background:var(--ivory); border:1px solid var(--border); overflow:hidden; transition:all 0.4s; }
+.doctor-card:hover { transform:translateY(-4px); box-shadow:0 16px 48px rgba(26,23,20,0.07); }
+.doctor-card:hover .doctor-img { transform:scale(1.04); filter:grayscale(0%); }
+.doctor-img-wrap { height:260px; overflow:hidden; position:relative; background:var(--blush); }
+.doctor-img { width:100%; height:100%; object-fit:cover; object-position:center top; display:block; filter:grayscale(10%); transition:all 0.6s ease; }
+.doctor-ribbon {
+  position:absolute; bottom:0; left:0; right:0;
+  background:linear-gradient(to top, rgba(26,23,20,0.7) 0%, transparent 100%);
+  padding:1.5rem 1.5rem 1rem;
+}
+.doctor-specialty { font-size:0.58rem; letter-spacing:0.28em; text-transform:uppercase; color:var(--champagne); font-weight:500; margin-bottom:0.3rem; }
+.doctor-name { font-family:'Gilda Display',serif; font-size:1.3rem; color:white; line-height:1; }
+.doctor-body { padding:1.5rem; }
+.doctor-title { font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--rose); font-weight:500; margin-bottom:0.6rem; }
+.doctor-desc { font-size:0.8rem; color:var(--muted); line-height:1.75; margin-bottom:1rem; }
+.doctor-tags { display:flex; flex-wrap:wrap; gap:0.4rem; }
+.doctor-tag { font-size:0.58rem; letter-spacing:0.1em; text-transform:uppercase; background:var(--rose-pale); color:var(--rose); padding:0.22rem 0.7rem; }
+
+/* PROCESS */
+#proceso { background:var(--warm-white); padding:100px 5vw; }
+.process-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:4rem; }
+.process-step { padding:2.5rem; border-right:1px solid var(--border); position:relative; }
+.process-step:last-child { border-right:none; }
+.process-step::before {
+  content:''; position:absolute; top:3.3rem; left:calc(2.5rem + 20px); right:0;
+  height:1px; background:var(--border2);
+}
+.process-step:last-child::before { display:none; }
+.step-circle {
+  width:40px; height:40px; border:1px solid var(--border2);
+  background:white; display:flex; align-items:center; justify-content:center;
+  font-family:'Gilda Display',serif; font-style:italic; font-size:1rem; color:var(--rose);
+  margin-bottom:1.5rem; position:relative; z-index:1;
+}
+.step-title { font-family:'Gilda Display',serif; font-weight:400; font-size:1.05rem; margin-bottom:0.6rem; color:var(--ink); }
+.step-desc { font-size:0.78rem; color:var(--muted); line-height:1.8; }
+
+/* TESTIMONIALS */
+#testimonios { background:var(--white); padding:100px 5vw; }
+.testi-featured {
+  display:grid; grid-template-columns:1fr 2fr;
+  gap:1px; background:var(--border); margin-top:3.5rem;
+}
+.testi-highlight {
+  background:var(--rose); padding:3.5rem;
+  display:flex; flex-direction:column; justify-content:space-between;
+}
+.testi-hl-num { font-family:'Gilda Display',serif; font-size:6rem; color:rgba(255,255,255,0.15); line-height:1; margin-bottom:1rem; }
+.testi-hl-text { font-family:'Gilda Display',serif; font-style:italic; font-size:1.3rem; color:white; line-height:1.6; margin-bottom:2rem; }
+.testi-hl-author { font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.6); }
+.testi-hl-treat { font-size:0.68rem; color:rgba(255,255,255,0.45); margin-top:0.2rem; }
+.testi-others { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); }
+.testi-mini { background:white; padding:2rem; transition:background 0.3s; }
+.testi-mini:hover { background:var(--ivory); }
+.testi-mini-stars { color:var(--champagne); font-size:0.75rem; letter-spacing:0.1em; margin-bottom:0.8rem; }
+.testi-mini-text { font-size:0.82rem; color:var(--muted); line-height:1.75; margin-bottom:1.2rem; font-style:italic; }
+.testi-mini-author { display:flex; align-items:center; gap:0.7rem; padding-top:1rem; border-top:1px solid var(--border); }
+.tav { width:34px; height:34px; border-radius:50%; background:var(--rose-pale); display:flex; align-items:center; justify-content:center; font-family:'Gilda Display',serif; font-size:0.85rem; color:var(--rose); }
+.tname { font-weight:500; font-size:0.8rem; color:var(--ink); }
+.ttreat { font-size:0.68rem; color:var(--muted); }
+
+/* PACKAGES */
+#paquetes { background:var(--warm-white); padding:100px 5vw; }
+.packages-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3.5rem; }
+.pkg-card { background:white; border:1px solid var(--border); padding:2.5rem; position:relative; transition:all 0.4s; }
+.pkg-card:hover { border-color:var(--blush-mid); transform:translateY(-3px); box-shadow:0 16px 48px rgba(26,23,20,0.07); }
+.pkg-card.featured { background:var(--ink); border-color:var(--ink); }
+.pkg-featured-tag {
+  position:absolute; top:-1px; left:50%; transform:translateX(-50%);
+  background:var(--rose); color:white;
+  font-size:0.55rem; letter-spacing:0.22em; text-transform:uppercase; font-weight:500;
+  padding:0.3rem 1rem; white-space:nowrap;
+}
+.pkg-eyebrow { font-size:0.58rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--muted); margin-bottom:0.7rem; }
+.pkg-card.featured .pkg-eyebrow { color:rgba(255,255,255,0.4); }
+.pkg-name { font-family:'Gilda Display',serif; font-weight:400; font-size:1.5rem; margin-bottom:0.8rem; color:var(--ink); }
+.pkg-card.featured .pkg-name { color:white; }
+.pkg-price { font-family:'Gilda Display',serif; font-style:italic; font-size:2.8rem; color:var(--rose); line-height:1; margin-bottom:0.3rem; }
+.pkg-price-desc { font-size:0.7rem; color:var(--muted); margin-bottom:1.5rem; }
+.pkg-card.featured .pkg-price-desc { color:rgba(255,255,255,0.35); }
+.pkg-features { list-style:none; display:flex; flex-direction:column; gap:0.75rem; margin-bottom:2rem; }
+.pkg-features li { font-size:0.8rem; color:var(--muted); display:flex; gap:0.7rem; align-items:flex-start; }
+.pkg-card.featured .pkg-features li { color:rgba(255,255,255,0.55); }
+.pkg-features li::before { content:'—'; color:var(--rose); flex-shrink:0; font-family:'Gilda Display',serif; }
+
+/* BOOKING FORM */
+#reservas { background:var(--ivory); padding:100px 5vw; }
+.booking-layout { display:grid; grid-template-columns:1fr 1.5fr; gap:1px; background:var(--border); margin-top:3.5rem; }
+.booking-left { background:var(--ink); padding:3.5rem; display:flex; flex-direction:column; justify-content:space-between; }
+.bl-title { font-family:'Gilda Display',serif; font-weight:400; font-size:2rem; color:white; line-height:1.2; margin-bottom:0.8rem; }
+.bl-title em { font-style:italic; color:var(--champagne); }
+.bl-desc { font-size:0.85rem; color:rgba(255,255,255,0.45); line-height:1.8; margin-bottom:3rem; }
+.bl-info { display:flex; flex-direction:column; gap:1.2rem; }
+.bl-item { display:flex; gap:1rem; align-items:flex-start; }
+.bl-icon { font-size:1rem; opacity:0.6; margin-top:0.1rem; }
+.bl-label { font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.3); margin-bottom:0.2rem; }
+.bl-val { font-size:0.85rem; color:rgba(255,255,255,0.65); }
+.booking-right { background:white; padding:3.5rem; }
+.form-title { font-family:'Gilda Display',serif; font-weight:400; font-size:1.4rem; margin-bottom:0.4rem; }
+.form-sub { font-size:0.78rem; color:var(--muted); margin-bottom:2rem; }
+.concern-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0.6rem; margin-bottom:1.5rem; }
+.concern-btn {
+  padding:0.7rem 0.5rem; border:1px solid var(--border);
+  background:none; cursor:pointer; text-align:center;
+  transition:all 0.3s; font-family:'Jost',sans-serif;
+}
+.concern-btn:hover, .concern-btn.active { border-color:var(--rose); background:var(--rose-pale); }
+.concern-icon { font-size:1.2rem; display:block; margin-bottom:0.3rem; }
+.concern-label { font-size:0.62rem; color:var(--muted); letter-spacing:0.05em; }
+.concern-btn.active .concern-label { color:var(--rose); }
+.f-group { margin-bottom:1rem; }
+.f-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.f-label { display:block; font-size:0.6rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--muted); margin-bottom:0.5rem; font-weight:500; }
+.f-group input, .f-group select, .f-group textarea {
+  width:100%; background:var(--ivory); border:1px solid var(--border2);
+  color:var(--ink); padding:0.9rem 1rem;
+  font-family:'Jost',sans-serif; font-size:0.88rem;
+  transition:border-color 0.3s; resize:vertical;
+}
+.f-group input:focus, .f-group select:focus, .f-group textarea:focus { outline:none; border-color:var(--rose); background:white; }
+.btn-book {
+  width:100%; background:var(--rose); color:white; border:none; padding:1.1rem;
+  font-family:'Jost',sans-serif; font-size:0.7rem; letter-spacing:0.22em;
+  text-transform:uppercase; font-weight:500; cursor:pointer; transition:all 0.3s;
+}
+.btn-book:hover { background:var(--rose-dark); }
+.book-note { font-size:0.68rem; color:var(--muted); text-align:center; margin-top:0.7rem; line-height:1.6; }
+
+/* FOOTER */
+footer { background:var(--ink); padding:6rem 5vw 2.5rem; }
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; padding-bottom:4rem; border-bottom:1px solid rgba(255,255,255,0.06); margin-bottom:2.5rem; }
+.f-logo-wrap { display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem; }
+.f-logo-main { font-family:'Gilda Display',serif; font-size:1.3rem; letter-spacing:0.3em; text-transform:uppercase; color:white; }
+.f-logo-sub { font-size:0.5rem; letter-spacing:0.3em; text-transform:uppercase; color:rgba(255,255,255,0.3); display:block; }
+.f-desc { font-size:0.8rem; color:rgba(255,255,255,0.3); line-height:1.8; max-width:240px; margin-bottom:1.5rem; }
+.f-social { display:flex; gap:0.5rem; }
+.fsoc { width:32px; height:32px; border:1px solid rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; font-size:0.65rem; color:rgba(255,255,255,0.3); text-decoration:none; transition:all 0.3s; }
+.fsoc:hover { border-color:var(--champagne); color:var(--champagne); }
+.f-col-title { font-size:0.6rem; letter-spacing:0.25em; text-transform:uppercase; color:rgba(255,255,255,0.35); margin-bottom:1.4rem; }
+.f-links { display:flex; flex-direction:column; gap:0.65rem; }
+.f-links a { font-size:0.8rem; color:rgba(255,255,255,0.25); text-decoration:none; transition:color 0.3s; }
+.f-links a:hover { color:var(--champagne); }
+.footer-bottom { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+.f-copy { font-size:0.68rem; color:rgba(255,255,255,0.15); }
+.f-badge { font-size:0.68rem; color:rgba(255,255,255,0.15); }
+.f-badge a { color:var(--champagne); text-decoration:none; }
+.f-certif { display:flex; gap:0.7rem; align-items:center; }
+.certif-pill { font-size:0.55rem; letter-spacing:0.15em; text-transform:uppercase; border:1px solid rgba(255,255,255,0.1); color:rgba(255,255,255,0.25); padding:0.25rem 0.7rem; }
+
+/* WA FLOAT */
+.wa-float { position:fixed; bottom:2rem; right:2rem; z-index:400; background:#25D366; color:white; width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center; text-decoration:none; transition:transform 0.3s; animation:waPulse 3s infinite; }
+.wa-float:hover { transform:scale(1.1); }
+@keyframes waPulse { 0%,100%{box-shadow:0 4px 16px rgba(37,211,102,0.35);} 50%{box-shadow:0 4px 24px rgba(37,211,102,0.5),0 0 0 8px rgba(37,211,102,0.07);} }
+
+/* REVEAL */
+.reveal { opacity:0; transform:translateY(20px); transition:opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.d1{transition-delay:0.1s;} .d2{transition-delay:0.18s;} .d3{transition-delay:0.26s;} .d4{transition-delay:0.34s;}
+
+/* MOBILE */
+@media(max-width:1024px) { .treat-grid{grid-template-columns:1fr 1fr;} .testi-others{grid-template-columns:1fr;} }
+@media(max-width:900px) {
+  .nav-left,.nav-right { display:none; }
+  .hamburger { display:flex; }
+  .hero { grid-template-columns:1fr; }
+  .hero-right { height:55vw; min-height:280px; }
+  .treat-grid,.ba-grid,.doctors-grid,.packages-grid { grid-template-columns:1fr; }
+  .testi-featured { grid-template-columns:1fr; }
+  .process-grid { grid-template-columns:1fr 1fr; }
+  .process-step::before { display:none; }
+  .booking-layout { grid-template-columns:1fr; }
+  .footer-grid { grid-template-columns:1fr 1fr; }
+  .concern-grid { grid-template-columns:repeat(3,1fr); }
+  .f-row { grid-template-columns:1fr; }
+  body { cursor:auto; }
+  .cur-dot,.cur-ring { display:none; }
+}
+@media(max-width:600px) {
+  .footer-grid { grid-template-columns:1fr; }
+  .process-grid { grid-template-columns:1fr; }
+  .hero-trust { flex-wrap:wrap; gap:1.5rem; }
+  .concern-grid { grid-template-columns:repeat(2,1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cur-dot" id="cur-dot"></div>
+<div class="cur-ring" id="cur-ring"></div>
+
+<!-- TOP BAR -->
+<div class="top-bar" style="margin-top:0; position:fixed; top:0; left:0; right:0; z-index:400;">
+  Primera consulta <span>sin costo</span> · Reserva online en 2 minutos
+</div>
+
+<!-- NAV -->
+<nav id="navbar" style="top:34px;">
+  <div class="nav-inner">
+    <ul class="nav-left">
+      <li><a href="#tratamientos">Tratamientos</a></li>
+      <li><a href="#resultados">Resultados</a></li>
+      <li><a href="#medicos">Médicos</a></li>
+    </ul>
+    <a href="#" class="logo">
+      <span class="logo-main">AURA</span>
+      <span class="logo-sub">Medicina Estética · Santiago</span>
+    </a>
+    <ul class="nav-right">
+      <li><a href="#paquetes">Paquetes</a></li>
+      <li><a href="#testimonios">Reseñas</a></li>
+      <li><a href="#reservas">Contacto</a></li>
+    </ul>
+    <!-- mobile -->
+    <a href="#reservas" class="nav-cta" style="display:none;" id="mob-cta">Reservar</a>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio" style="padding-top:110px;">
+  <div class="hero-left">
+    <div class="hero-tag">Medicina Estética Certificada</div>
+    <h1>Tu versión<br>más <em>radiante</em><br>te espera.</h1>
+    <p class="hero-desc">Tratamientos faciales con tecnología de última generación, aplicados por médicos especialistas. Resultados naturales, sin cirugía, sin tiempo de recuperación.</p>
+    <div class="hero-btns">
+      <a href="#reservas" class="btn-rose">Reservar consulta gratuita →</a>
+      <a href="#tratamientos" class="btn-ghost-rose">Ver tratamientos</a>
+    </div>
+    <div class="hero-trust">
+      <div><div class="ht-num">1.200+</div><div class="ht-label">Pacientes</div></div>
+      <div><div class="ht-num">4.9★</div><div class="ht-label">Google</div></div>
+      <div><div class="ht-num">3</div><div class="ht-label">Médicos esp.</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-img" src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=1000&q=85" alt="AURA Clinic">
+    <div class="hero-right-overlay"></div>
+    <div class="hero-award">
+      <div class="award-num">N°1</div>
+      <div class="award-label">Clínica Estética<br>Providencia 2025</div>
+    </div>
+    <div class="hero-pill">
+      <div class="hero-pill-icon">✨</div>
+      <div>
+        <div class="hero-pill-title">Primera consulta gratis</div>
+        <div class="hero-pill-sub">Sin compromiso · Evaluación personalizada</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">Botox</div><div class="marquee-item">Rellenos Faciales</div>
+    <div class="marquee-item">Hidratación Profunda</div><div class="marquee-item">Bioestimulación</div>
+    <div class="marquee-item">Plasma Rico en Plaquetas</div><div class="marquee-item">Lifting sin Cirugía</div>
+    <div class="marquee-item">Eliminación de Manchas</div><div class="marquee-item">Contorno Facial</div>
+    <div class="marquee-item">Botox</div><div class="marquee-item">Rellenos Faciales</div>
+    <div class="marquee-item">Hidratación Profunda</div><div class="marquee-item">Bioestimulación</div>
+    <div class="marquee-item">Plasma Rico en Plaquetas</div><div class="marquee-item">Lifting sin Cirugía</div>
+    <div class="marquee-item">Eliminación de Manchas</div><div class="marquee-item">Contorno Facial</div>
+  </div>
+</div>
+
+<!-- TRATAMIENTOS -->
+<section id="tratamientos">
+  <div class="reveal"><div class="sec-eyebrow">Especialidades</div><h2 class="sec-title">Nuestros <em>tratamientos</em></h2></div>
+  <div class="treat-tabs">
+    <button class="treat-tab active" onclick="filterTreat('todos',this)">Todos</button>
+    <button class="treat-tab" onclick="filterTreat('facial',this)">Facial</button>
+    <button class="treat-tab" onclick="filterTreat('corporal',this)">Corporal</button>
+    <button class="treat-tab" onclick="filterTreat('laser',this)">Láser</button>
+    <button class="treat-tab" onclick="filterTreat('relleno',this)">Rellenos</button>
+  </div>
+  <div class="treat-grid" id="treat-grid">
+
+    <div class="treat-card" data-cat="facial relleno">
+      <div class="treat-img-wrap"><img class="treat-img" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80" alt="Botox"></div>
+      <div class="treat-body">
+        <div class="treat-num">01</div>
+        <div class="treat-name">Toxina Botulínica</div>
+        <p class="treat-desc">Suaviza líneas de expresión en frente, entrecejo y patas de gallo. Resultados visibles en 5–7 días con efecto de hasta 6 meses.</p>
+        <div class="treat-tags"><span class="treat-tag">Sin recuperación</span><span class="treat-tag">20–30 min</span><span class="treat-tag">6 meses</span></div>
+        <div class="treat-footer">
+          <div><span class="treat-price-from">Desde</span><span class="treat-price">$180.000</span></div>
+          <a href="#reservas" class="treat-link">Reservar →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="treat-card" data-cat="facial relleno">
+      <div class="treat-img-wrap"><img class="treat-img" src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=600&q=80" alt="Rellenos"></div>
+      <div class="treat-body">
+        <div class="treat-num">02</div>
+        <div class="treat-name">Rellenos de Ácido Hialurónico</div>
+        <p class="treat-desc">Restaura volumen en labios, pómulos y surcos nasolabiales. Natural, gradual y completamente reversible.</p>
+        <div class="treat-tags"><span class="treat-tag">Inmediato</span><span class="treat-tag">45 min</span><span class="treat-tag">12–18 meses</span></div>
+        <div class="treat-footer">
+          <div><span class="treat-price-from">Desde</span><span class="treat-price">$250.000</span></div>
+          <a href="#reservas" class="treat-link">Reservar →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="treat-card" data-cat="facial">
+      <div class="treat-img-wrap"><img class="treat-img" src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600&q=80" alt="Hidratación"></div>
+      <div class="treat-body">
+        <div class="treat-num">03</div>
+        <div class="treat-name">Skinbooster · Hidratación Profunda</div>
+        <p class="treat-desc">Microinyecciones de ácido hialurónico no reticulado para una hidratación duradera. Piel visiblemente más luminosa y firme.</p>
+        <div class="treat-tags"><span class="treat-tag">3 sesiones</span><span class="treat-tag">60 min</span><span class="treat-tag">6 meses</span></div>
+        <div class="treat-footer">
+          <div><span class="treat-price-from">Desde</span><span class="treat-price">$190.000</span></div>
+          <a href="#reservas" class="treat-link">Reservar →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="treat-card" data-cat="laser">
+      <div class="treat-img-wrap"><img class="treat-img" src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&q=80" alt="Laser"></div>
+      <div class="treat-body">
+        <div class="treat-num">04</div>
+        <div class="treat-name">Láser Fraccionado CO₂</div>
+        <p class="treat-desc">Rejuvenecimiento profundo y eliminación de manchas, cicatrices y poros dilatados. La tecnología más avanzada en resurfacing facial.</p>
+        <div class="treat-tags"><span class="treat-tag">1 sesión</span><span class="treat-tag">5–7 días rec.</span><span class="treat-tag">Resultados largos</span></div>
+        <div class="treat-footer">
+          <div><span class="treat-price-from">Desde</span><span class="treat-price">$380.000</span></div>
+          <a href="#reservas" class="treat-link">Reservar →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="treat-card" data-cat="facial">
+      <div class="treat-img-wrap"><img class="treat-img" src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=600&q=80" alt="PRP"></div>
+      <div class="treat-body">
+        <div class="treat-num">05</div>
+        <div class="treat-name">PRP · Plasma Rico en Plaquetas</div>
+        <p class="treat-desc">Bioestimulación con el plasma de tu propia sangre. Activa la regeneración celular, mejora textura y estimula colágeno de forma natural.</p>
+        <div class="treat-tags"><span class="treat-tag">100% natural</span><span class="treat-tag">3 sesiones</span><span class="treat-tag">Colágeno</span></div>
+        <div class="treat-footer">
+          <div><span class="treat-price-from">Desde</span><span class="treat-price">$220.000</span></div>
+          <a href="#reservas" class="treat-link">Reservar →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="treat-card" data-cat="corporal laser">
+      <div class="treat-img-wrap"><img class="treat-img" src="https://images.unsplash.com/photo-1519824145371-296894a0daa9?w=600&q=80" alt="Depilacion"></div>
+      <div class="treat-body">
+        <div class="treat-num">06</div>
+        <div class="treat-name">Depilación Láser Definitiva</div>
+        <p class="treat-desc">Eliminación permanente del vello con tecnología Alexandrite y Nd:YAG apta para todos los fototipos de piel. Cómodo e indoloro.</p>
+        <div class="treat-tags"><span class="treat-tag">6–8 sesiones</span><span class="treat-tag">Todos los fototip.</span><span class="treat-tag">Permanente</span></div>
+        <div class="treat-footer">
+          <div><span class="treat-price-from">Desde</span><span class="treat-price">$45.000</span></div>
+          <a href="#reservas" class="treat-link">Reservar →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BEFORE/AFTER -->
+<section id="resultados">
+  <div class="reveal"><div class="sec-eyebrow">Resultados reales</div><h2 class="sec-title">Antes <em>&</em> después</h2></div>
+  <div class="ba-grid reveal">
+    <div class="ba-card">
+      <div class="ba-imgs">
+        <img class="ba-img before" src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=300&q=80" alt="Antes">
+        <img class="ba-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&q=80" alt="Después">
+      </div>
+      <div class="ba-body">
+        <div class="ba-treat">Toxina Botulínica + Skinbooster</div>
+        <div class="ba-sessions">3 sesiones · 8 semanas</div>
+        <div class="ba-note">Reducción visible de líneas de expresión y mejora en luminosidad</div>
+      </div>
+    </div>
+    <div class="ba-card">
+      <div class="ba-imgs">
+        <img class="ba-img before" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=300&q=80" alt="Antes">
+        <img class="ba-img" src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=300&q=80" alt="Después">
+      </div>
+      <div class="ba-body">
+        <div class="ba-treat">Relleno labial + Contorno facial</div>
+        <div class="ba-sessions">1 sesión · 2 semanas post</div>
+        <div class="ba-note">Resultado natural y armonioso, preservando los rasgos propios</div>
+      </div>
+    </div>
+    <div class="ba-card">
+      <div class="ba-imgs">
+        <img class="ba-img before" src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=300&q=80" alt="Antes">
+        <img class="ba-img" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=300&q=80" alt="Después">
+      </div>
+      <div class="ba-body">
+        <div class="ba-treat">Láser CO₂ + PRP</div>
+        <div class="ba-sessions">2 sesiones · 3 meses post</div>
+        <div class="ba-note">Mejora significativa en textura, manchas y firmeza general</div>
+      </div>
+    </div>
+  </div>
+  <p style="font-size:0.7rem;color:var(--muted);text-align:center;margin-top:1.5rem;letter-spacing:0.08em;">Los resultados pueden variar según cada paciente. Imágenes referenciales con consentimiento.</p>
+</section>
+
+<!-- DOCTORS -->
+<section id="medicos">
+  <div class="reveal"><div class="sec-eyebrow">Nuestro equipo</div><h2 class="sec-title">Médicos <em>especialistas</em></h2></div>
+  <div class="doctors-grid reveal">
+    <div class="doctor-card">
+      <div class="doctor-img-wrap">
+        <img class="doctor-img" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&q=80" alt="Dra. Sofía">
+        <div class="doctor-ribbon">
+          <div class="doctor-specialty">Directora Médica</div>
+          <div class="doctor-name">Dra. Sofía Alarcón</div>
+        </div>
+      </div>
+      <div class="doctor-body">
+        <div class="doctor-title">Médico Cirujano · Especialista en Medicina Estética</div>
+        <p class="doctor-desc">Titulada en la PUC con especialización en medicina estética en Madrid. 12 años de experiencia clínica y más de 5.000 tratamientos realizados.</p>
+        <div class="doctor-tags"><span class="doctor-tag">Botox</span><span class="doctor-tag">Rellenos</span><span class="doctor-tag">Láser</span></div>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <div class="doctor-img-wrap">
+        <img class="doctor-img" src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=600&q=80" alt="Dra. Catalina">
+        <div class="doctor-ribbon">
+          <div class="doctor-specialty">Especialista Láser</div>
+          <div class="doctor-name">Dra. Catalina Vera</div>
+        </div>
+      </div>
+      <div class="doctor-body">
+        <div class="doctor-title">Médico Dermatóloga · Láser y Tecnología</div>
+        <p class="doctor-desc">Dermatóloga certificada con subespecialización en láser y fotomedicina. Experta en tratamiento de manchas, rejuvenecimiento y depilación definitiva.</p>
+        <div class="doctor-tags"><span class="doctor-tag">Láser CO₂</span><span class="doctor-tag">Manchas</span><span class="doctor-tag">PRP</span></div>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <div class="doctor-img-wrap">
+        <img class="doctor-img" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&q=80" alt="Dr. Andrés">
+        <div class="doctor-ribbon">
+          <div class="doctor-specialty">Medicina Regenerativa</div>
+          <div class="doctor-name">Dr. Andrés Muñoz</div>
+        </div>
+      </div>
+      <div class="doctor-body">
+        <div class="doctor-title">Médico Cirujano · Medicina Regenerativa</div>
+        <p class="doctor-desc">Especialista en bioestimulación, tratamientos con plasma y lifting sin cirugía. Formado en Buenos Aires y São Paulo, referente nacional en PRP.</p>
+        <div class="doctor-tags"><span class="doctor-tag">PRP</span><span class="doctor-tag">Bioestimulación</span><span class="doctor-tag">Lifting</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="proceso">
+  <div class="reveal"><div class="sec-eyebrow">Cómo funciona</div><h2 class="sec-title">Tu <em>experiencia</em> en AURA</h2></div>
+  <div class="process-grid reveal">
+    <div class="process-step">
+      <div class="step-circle">1</div>
+      <div class="step-title">Consulta gratuita</div>
+      <p class="step-desc">Agenda sin costo. Evaluamos tu piel, escuchamos tus objetivos y diseñamos un plan 100% personalizado.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-circle">2</div>
+      <div class="step-title">Plan personalizado</div>
+      <p class="step-desc">Te explicamos cada tratamiento, los resultados esperados, tiempos y costos. Sin presión, con toda la información.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-circle">3</div>
+      <div class="step-title">Tratamiento</div>
+      <p class="step-desc">Procedimiento en un ambiente cómodo y seguro, con la tecnología más avanzada y médicos certificados.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-circle">4</div>
+      <div class="step-title">Seguimiento</div>
+      <p class="step-desc">Control post-tratamiento incluido. Te acompañamos hasta que alcances el resultado que buscas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonios">
+  <div class="reveal"><div class="sec-eyebrow">Pacientes</div><h2 class="sec-title">Lo que dicen <em>ellas</em></h2></div>
+  <div class="testi-featured reveal">
+    <div class="testi-highlight">
+      <div>
+        <div class="testi-hl-num">"</div>
+        <p class="testi-hl-text">Llegué muy nerviosa porque nunca me había hecho nada. La Dra. Sofía me explicó todo con una paciencia increíble y el resultado fue exactamente lo que quería — natural, sutil, yo pero mejor.</p>
+      </div>
+      <div>
+        <div class="testi-hl-author">Daniela Morales · 34 años</div>
+        <div class="testi-hl-treat">Botox + Skinbooster · 2 sesiones</div>
+      </div>
+    </div>
+    <div class="testi-others">
+      <div class="testi-mini">
+        <div class="testi-mini-stars">★★★★★</div>
+        <p class="testi-mini-text">"Estaba con manchas solares de años y después del láser desaparecieron casi todas. La clínica es preciosa, limpia y el equipo muy profesional."</p>
+        <div class="testi-mini-author"><div class="tav">PV</div><div><div class="tname">Patricia Vega</div><div class="ttreat">Láser CO₂ · Manchas</div></div></div>
+      </div>
+      <div class="testi-mini">
+        <div class="testi-mini-stars">★★★★★</div>
+        <p class="testi-mini-text">"El relleno labial quedó impecable. No exagerado, no artificial — justo lo que pedí. Ya agendé para los pómulos."</p>
+        <div class="testi-mini-author"><div class="tav">CR</div><div><div class="tname">Camila Riquelme</div><div class="ttreat">Relleno labial · HA</div></div></div>
+      </div>
+      <div class="testi-mini">
+        <div class="testi-mini-stars">★★★★★</div>
+        <p class="testi-mini-text">"El PRP me cambió la piel. A los 3 meses la gente me preguntaba qué me había hecho. Luminosidad increíble y sin ningún procedimiento invasivo."</p>
+        <div class="testi-mini-author"><div class="tav">MS</div><div><div class="tname">Marcela Soto</div><div class="ttreat">PRP · 3 sesiones</div></div></div>
+      </div>
+      <div class="testi-mini">
+        <div class="testi-mini-stars">★★★★★</div>
+        <p class="testi-mini-text">"Primera vez en una clínica estética y no podría haber elegido mejor lugar. Todo explicado, sin letra chica, con resultados que se ven."</p>
+        <div class="testi-mini-author"><div class="tav">IA</div><div><div class="tname">Isidora Araya</div><div class="ttreat">Consulta + Skinbooster</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="paquetes">
+  <div class="reveal"><div class="sec-eyebrow">Paquetes</div><h2 class="sec-title">Planes <em>completos</em></h2></div>
+  <div class="packages-grid reveal">
+    <div class="pkg-card">
+      <div class="pkg-eyebrow">Para empezar</div>
+      <div class="pkg-name">Esencial</div>
+      <div class="pkg-price">$290.000</div>
+      <div class="pkg-price-desc">3 sesiones · Tratamiento a elegir</div>
+      <ul class="pkg-features">
+        <li>Consulta médica inicial</li>
+        <li>3 sesiones de 1 tratamiento</li>
+        <li>Plan de cuidado en casa</li>
+        <li>Control post tratamiento</li>
+      </ul>
+      <a href="#reservas" class="btn-ghost-rose" style="display:block;text-align:center;">Reservar →</a>
+    </div>
+    <div class="pkg-card featured">
+      <div class="pkg-featured-tag">Más elegido</div>
+      <div class="pkg-eyebrow">Renovación completa</div>
+      <div class="pkg-name">Glow</div>
+      <div class="pkg-price">$690.000</div>
+      <div class="pkg-price-desc">6 sesiones combinadas · Ahorra 30%</div>
+      <ul class="pkg-features">
+        <li>Consulta inicial + evaluación facial</li>
+        <li>Botox zona superior</li>
+        <li>Skinbooster 2 sesiones</li>
+        <li>PRP 1 sesión</li>
+        <li>Kit de skincare incluido</li>
+        <li>Controles sin costo</li>
+      </ul>
+      <a href="#reservas" class="btn-rose" style="display:block;text-align:center;">Reservar →</a>
+    </div>
+    <div class="pkg-card">
+      <div class="pkg-eyebrow">Transformación total</div>
+      <div class="pkg-name">Premium</div>
+      <div class="pkg-price">$1.200.000</div>
+      <div class="pkg-price-desc">12 sesiones · Plan anual completo</div>
+      <ul class="pkg-features">
+        <li>Evaluación médica completa</li>
+        <li>Botox 2 aplicaciones anuales</li>
+        <li>Rellenos según necesidad</li>
+        <li>Skinbooster trimestral</li>
+        <li>Láser facial 2 sesiones</li>
+        <li>Acceso prioritario y controles ilimitados</li>
+      </ul>
+      <a href="#reservas" class="btn-ghost-rose" style="display:block;text-align:center;">Reservar →</a>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="reservas">
+  <div class="reveal"><div class="sec-eyebrow">Agenda</div><h2 class="sec-title">Reserva tu <em>consulta</em></h2></div>
+  <div class="booking-layout reveal">
+    <div class="booking-left">
+      <div>
+        <div class="bl-title">Primera consulta <em>sin costo</em></div>
+        <p class="bl-desc">Evaluamos tu piel sin compromiso, te explicamos todas las opciones y diseñamos un plan adaptado a lo que buscas y a tu presupuesto.</p>
+      </div>
+      <div class="bl-info">
+        <div class="bl-item"><div class="bl-icon">📍</div><div><div class="bl-label">Dirección</div><div class="bl-val">Av. Providencia 1850, Piso 4 · Santiago</div></div></div>
+        <div class="bl-item"><div class="bl-icon">🕐</div><div><div class="bl-label">Horario</div><div class="bl-val">Lun–Vie: 09:00–19:00 · Sáb: 10:00–15:00</div></div></div>
+        <div class="bl-item"><div class="bl-icon">📞</div><div><div class="bl-label">Teléfono</div><div class="bl-val">+56 2 2345 6789</div></div></div>
+        <div class="bl-item"><div class="bl-icon">💬</div><div><div class="bl-label">WhatsApp</div><div class="bl-val">+56 9 9000 0000</div></div></div>
+      </div>
+    </div>
+    <div class="booking-right">
+      <div class="form-title">Reserva tu hora</div>
+      <div class="form-sub">¿Cuál es tu principal preocupación?</div>
+      <div class="concern-grid" id="concern-grid">
+        <button class="concern-btn" onclick="selectConcern(this)"><span class="concern-icon">🌸</span><span class="concern-label">Arrugas</span></button>
+        <button class="concern-btn" onclick="selectConcern(this)"><span class="concern-icon">💧</span><span class="concern-label">Hidratación</span></button>
+        <button class="concern-btn active" onclick="selectConcern(this)"><span class="concern-icon">✨</span><span class="concern-label">Luminosidad</span></button>
+        <button class="concern-btn" onclick="selectConcern(this)"><span class="concern-icon">🔴</span><span class="concern-label">Manchas</span></button>
+        <button class="concern-btn" onclick="selectConcern(this)"><span class="concern-icon">💉</span><span class="concern-label">Volumen</span></button>
+        <button class="concern-btn" onclick="selectConcern(this)"><span class="concern-icon">🌿</span><span class="concern-label">Otro</span></button>
+      </div>
+      <div class="f-row">
+        <div class="f-group"><label class="f-label">Nombre</label><input type="text" placeholder="Tu nombre"></div>
+        <div class="f-group"><label class="f-label">Teléfono</label><input type="tel" placeholder="+56 9 ..."></div>
+      </div>
+      <div class="f-group"><label class="f-label">Email</label><input type="email" placeholder="tucorreo@mail.com"></div>
+      <div class="f-row">
+        <div class="f-group">
+          <label class="f-label">Tratamiento de interés</label>
+          <select>
+            <option>Selecciona</option>
+            <option>Toxina botulínica</option>
+            <option>Rellenos faciales</option>
+            <option>Skinbooster</option>
+            <option>PRP</option>
+            <option>Láser CO₂</option>
+            <option>Depilación láser</option>
+            <option>No sé aún — quiero asesoría</option>
+          </select>
+        </div>
+        <div class="f-group"><label class="f-label">Fecha preferida</label><input type="date"></div>
+      </div>
+      <div class="f-group"><label class="f-label">¿Algo que debamos saber?</label><textarea rows="3" placeholder="Alergias, tratamientos previos, preguntas..."></textarea></div>
+      <button class="btn-book" onclick="handleBook(event)">Reservar consulta gratuita →</button>
+      <p class="book-note">Primera consulta sin costo · Confirmación por WhatsApp · Sin compromiso de compra</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="f-logo-wrap">
+        <div><span class="f-logo-main">AURA</span><span class="f-logo-sub">Medicina Estética · Santiago</span></div>
+      </div>
+      <p class="f-desc">Clínica de medicina estética en Providencia. Médicos especialistas, tecnología de última generación y resultados naturales desde 2018.</p>
+      <div class="f-social">
+        <a href="#" class="fsoc">ig</a>
+        <a href="#" class="fsoc">fb</a>
+        <a href="#" class="fsoc">tt</a>
+        <a href="#" class="fsoc">pi</a>
+      </div>
+    </div>
+    <div>
+      <div class="f-col-title">Tratamientos</div>
+      <div class="f-links">
+        <a href="#">Toxina botulínica</a><a href="#">Rellenos HA</a>
+        <a href="#">Skinbooster</a><a href="#">PRP</a>
+        <a href="#">Láser CO₂</a><a href="#">Depilación láser</a>
+      </div>
+    </div>
+    <div>
+      <div class="f-col-title">Clínica</div>
+      <div class="f-links">
+        <a href="#">Nuestros médicos</a><a href="#">Antes & después</a>
+        <a href="#">Paquetes</a><a href="#">Preguntas frecuentes</a><a href="#">Blog</a>
+      </div>
+    </div>
+    <div>
+      <div class="f-col-title">Contacto</div>
+      <div class="f-links">
+        <a href="#">Av. Providencia 1850</a><a href="#">+56 2 2345 6789</a>
+        <a href="#">hola@auraclinic.cl</a><a href="#">Reservar hora</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="f-copy">© 2026 AURA Clinic · Providencia, Santiago</div>
+    <div class="f-certif"><span class="certif-pill">ISP Reg.</span><span class="certif-pill">SEREMI</span><span class="certif-pill">Médicos Certificados</span></div>
+    <div class="f-badge">Web por <a href="https://zettavoid.vercel.app">Zetta Void →</a></div>
+  </div>
+</footer>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/56900000000" class="wa-float" target="_blank">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// CURSOR
+const dot = document.getElementById('cur-dot');
+const ring = document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  dot.style.left=mx+'px'; dot.style.top=my+'px';
+});
+(function animRing(){
+  rx+=(mx-rx)*0.1; ry+=(my-ry)*0.1;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+})();
+document.querySelectorAll('a,button,.treat-card,.doctor-card,.pkg-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>ring.classList.add('big'));
+  el.addEventListener('mouseleave',()=>ring.classList.remove('big'));
+});
+
+// NAV SCROLL
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY>80);
+});
+
+// SCROLL REVEAL
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}}),{threshold:0.07});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+
+// FILTER TREATS
+function filterTreat(cat,btn){
+  document.querySelectorAll('.treat-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#treat-grid .treat-card').forEach(c=>{
+    const cats=c.dataset.cat||'';
+    c.style.display=(cat==='todos'||cats.includes(cat))?'':'none';
+  });
+}
+
+// CONCERN SELECTOR
+function selectConcern(btn){
+  document.querySelectorAll('.concern-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// FORM
+function handleBook(e){
+  e.preventDefault();
+  const btn=e.target;
+  btn.textContent='✓ Solicitud enviada — te confirmamos en menos de 2 horas';
+  btn.style.background='var(--sage)';
+  setTimeout(()=>{ btn.textContent='Reservar consulta gratuita →'; btn.style.background=''; },4000);
+}
+</script>
+</body>
+</html>
